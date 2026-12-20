@@ -19,6 +19,7 @@ echo "3) Mais emuladores para o RetroArch"
 echo "4) Kdenlive (editor de vídeo mais completo, pesado)"
 echo "5) Flatpak + Flathub (mais programas)"
 echo "6) Impressoras (CUPS)"
+echo "7) Dominio do Windows / empresa (Active Directory)"
 echo "0) Sair"
 read -rp "Escolha um número: " op
 
@@ -43,6 +44,14 @@ case "$op" in
     echo "Reinicie o computador para o Flatpak aparecer no menu."
     ;;
   6) apt-get update && apt-get install -y cups system-config-printer ;;
+  7)
+    apt-get update
+    apt-get install -y realmd sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin krb5-user
+    echo "Suporte a dominio instalado."
+    echo "Pra entrar no dominio da empresa (precisa do administrador da rede):"
+    echo "  realm discover NOME.DO.DOMINIO"
+    echo "  sudo realm join NOME.DO.DOMINIO"
+    ;;
   *) exit 0 ;;
 esac
 echo "Pronto."
