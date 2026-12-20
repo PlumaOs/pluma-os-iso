@@ -12,7 +12,7 @@ Sistema leve baseado em **Debian 13 + XFCE**, feito pra PC e notebook fraco roda
 - 64 bits (amd64), ISO com 2,07 GB
 
 ## Como baixar
-Na aba **Actions**, abra a execução mais recente de "Gerar ISO do Pluma OS" e baixe o artefato **pluma-os-iso**.
+Baixe a ISO na aba **Releases**, na versão mais recente.
 
 ## Como gerar a ISO
 Na aba **Actions** > **Gerar ISO do Pluma OS** > **Run workflow**.
