@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Pluma OS
+Comment=Instalar o Pluma OS neste computador
+Exec=sudo -E calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;
