@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Pluma OS - ícone do instalador
+Exec=/usr/local/bin/pluma-live-icon
+OnlyShowIn=XFCE;
