@@ -1,0 +1,97 @@
+# ===== Instalador =====
+sudo
+calamares
+calamares-settings-debian
+
+# ===== Interface (XFCE leve) =====
+xserver-xorg
+x11-xserver-utils
+dbus-x11
+xfce4-session
+xfce4-panel
+xfce4-settings
+xfdesktop4
+xfwm4
+xfce4-terminal
+xfce4-power-manager
+xfce4-notifyd
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+xfce4-taskmanager
+xfce4-screenshooter
+thunar
+thunar-volman
+thunar-archive-plugin
+tumbler
+ristretto
+mousepad
+file-roller
+lightdm
+lightdm-gtk-greeter
+network-manager
+network-manager-gnome
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+polkitd
+pkexec
+
+# ===== Aparência =====
+arc-theme
+papirus-icon-theme
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu
+
+# ===== Internet e trabalho =====
+firefox-esr
+firefox-esr-l10n-pt-br
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-pt-br
+hunspell-pt-br
+
+# ===== Vídeos, filmes e música =====
+mpv
+vlc
+
+# ===== Edição =====
+shotcut
+gimp
+audacity
+
+# ===== Jogos =====
+retroarch
+
+# ===== Sistema =====
+gparted
+synaptic
+htop
+curl
+wget
+git
+zram-tools
+locales
+console-setup
+keyboard-configuration
+
+# ===== Drivers e firmware (Wi-Fi, vídeo, microcódigo) =====
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-misc-nonfree
+firmware-brcm80211
+firmware-amd-graphics
+intel-microcode
+amd64-microcode
+mesa-vulkan-drivers
+mesa-utils
+mesa-va-drivers
