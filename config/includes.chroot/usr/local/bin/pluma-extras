@@ -1,0 +1,49 @@
+#!/bin/bash
+# Instala extras grandes depois que o Pluma OS já está instalado.
+[ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+
+habilitar_nonfree() {
+  cat > /etc/apt/sources.list.d/pluma-nonfree.sources <<EOF
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+}
+
+echo "=== Pluma OS - extras ==="
+echo "1) Steam (jogos)"
+echo "2) OBS Studio (gravar tela / live)"
+echo "3) Mais emuladores para o RetroArch"
+echo "4) Kdenlive (editor de vídeo mais completo, pesado)"
+echo "5) Flatpak + Flathub (mais programas)"
+echo "6) Impressoras (CUPS)"
+echo "0) Sair"
+read -rp "Escolha um número: " op
+
+case "$op" in
+  1)
+    habilitar_nonfree
+    dpkg --add-architecture i386
+    apt-get update
+    apt-get install -y steam-installer libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
+    ;;
+  2) apt-get update && apt-get install -y obs-studio ;;
+  3)
+    apt-get update
+    for p in libretro-snes9x libretro-nestopia libretro-gambatte libretro-mgba libretro-genesisplusgx libretro-beetle-pce-fast; do
+      apt-get install -y "$p" || echo "Pacote $p não encontrado, pulando."
+    done
+    ;;
+  4) apt-get update && apt-get install -y kdenlive ;;
+  5)
+    apt-get update && apt-get install -y flatpak
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    echo "Reinicie o computador para o Flatpak aparecer no menu."
+    ;;
+  6) apt-get update && apt-get install -y cups system-config-printer ;;
+  *) exit 0 ;;
+esac
+echo "Pronto."
+read -rp "Aperte Enter para fechar." _
