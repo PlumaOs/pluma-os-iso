@@ -19,3 +19,4 @@ Na aba **Actions** > **Gerar ISO do Pluma OS** > **Run workflow**.
 
 ## Novidades
 Instagram: [@Pluma__OS](https://instagram.com/Pluma__OS)
+YouTube: [@PlumaOS](https://youtube.com/@PlumaOS)
