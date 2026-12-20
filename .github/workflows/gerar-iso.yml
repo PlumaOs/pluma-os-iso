@@ -1,0 +1,57 @@
+name: Gerar ISO do Pluma OS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Baixar os arquivos do projeto
+        uses: actions/checkout@v4
+
+      - name: Gerar os papeis de parede
+        run: |
+          python3 - <<'PYEOF'
+          import os, struct, zlib
+          os.makedirs('config/includes.chroot/usr/share/backgrounds/pluma', exist_ok=True)
+          cores=[((40,20,90),(0,180,200)),((20,40,80),(120,180,220)),((90,20,120),(240,120,40)),((10,10,20),(60,60,90)),((120,200,240),(240,250,255))]
+          nomes=['pluma-01-aurora.png','pluma-02-montanhas.png','pluma-03-geometrico.png','pluma-04-escuro.png','pluma-05-ceu-claro.png']
+          W,H=1920,1080
+          def chunk(t,d):
+              c=t+d
+              return struct.pack('>I',len(d))+c+struct.pack('>I',zlib.crc32(c)&0xffffffff)
+          for nome,(a,b) in zip(nomes,cores):
+              raw=b''
+              for y in range(H):
+                  f=y/(H-1)
+                  r=int(a[0]+(b[0]-a[0])*f); g=int(a[1]+(b[1]-a[1])*f); bl=int(a[2]+(b[2]-a[2])*f)
+                  raw+=b'\x00'+bytes((r,g,bl))*W
+              png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw,6))+chunk(b'IEND',b'')
+              open('config/includes.chroot/usr/share/backgrounds/pluma/'+nome,'wb').write(png)
+          print('papeis de parede gerados')
+          PYEOF
+
+      - name: Gerar a ISO
+        run: bash build.sh
+
+      - name: Guardar o log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Guardar a ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: pluma-os-iso
+          path: |
+            pluma-os-1.0-amd64.iso
+            pluma-os-1.0-amd64.iso.sha256
+          retention-days: 3
+          compression-level: 0
