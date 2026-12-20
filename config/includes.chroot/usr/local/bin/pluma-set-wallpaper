@@ -1,0 +1,15 @@
+#!/bin/sh
+# Define o papel de parede padrão só no primeiro login; depois respeita a escolha do usuário.
+MARK="$HOME/.config/pluma/wallpaper-ok"
+IMG="/usr/share/backgrounds/pluma/padrao.png"
+[ -f "$MARK" ] && exit 0
+[ -f "$IMG" ] || exit 0
+sleep 4
+MONS="monitor0 $(xrandr --query 2>/dev/null | awk '/ connected/{print "monitor"$1}')"
+for m in $MONS; do
+  for w in 0 1 2 3; do
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/$m/workspace$w/last-image" -n -t string -s "$IMG" 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/$m/workspace$w/image-style" -n -t int -s 5 2>/dev/null || true
+  done
+done
+mkdir -p "$HOME/.config/pluma" && touch "$MARK"
