@@ -1,0 +1,46 @@
+PLUMA OS - GERAR A ISO NO GITHUB (GRÁTIS)
+
+O que mudou neste pacote:
+- Tirei a opção --image-name de auto/config, que deu erro na configuração aqui.
+- O resto é o projeto original que tu me mandou, limpo, sem cache e sem log.
+
+IMPORTANTE: não envia o .zip fechado pro GitHub. Primeiro extrai ele.
+
+1. Baixa e extrai o pluma-os-iso-corrigido.zip no notebook.
+   Vai aparecer a pasta pluma-os-iso.
+2. Entra em github.com e cria tua conta, se ainda não tiver.
+   Não me manda tua senha. Se travar em alguma tela, me manda print sem senha/código.
+3. Clica no + (canto superior) > New repository.
+   Nome: pluma-os
+   Deixa Public (público ajuda no limite grátis do Actions).
+   Não marca README, .gitignore nem licença. Clica em Create repository.
+4. Na página do repositório novo, clica em "uploading an existing file".
+5. Abre a pasta pluma-os-iso extraída, seleciona TUDO que tem dentro dela
+   (build.sh, LEIA-ME.md, auto, config e a pasta escondida .github)
+   e arrasta pra página do GitHub.
+   Se a pasta .github não aparecer no Windows: Explorador de Arquivos >
+   Exibir > Mostrar > Itens ocultos.
+   Confere se no GitHub aparece .github/workflows/gerar-iso.yml.
+   Sem esse arquivo, o botão de gerar não aparece.
+6. Clica em Commit changes e espera o envio terminar.
+7. Abre a aba Actions. Se aparecer um aviso, clica em
+   "I understand my workflows, enable them".
+8. Clica em "Gerar ISO do Pluma OS" > Run workflow > Run workflow (botão verde).
+9. Espera terminar (pode levar de 30 a 90 minutos). Pode fechar a página,
+   o GitHub continua gerando sozinho.
+10. Quando ficar verde, abre aquela execução e baixa em Artifacts:
+    pluma-os-iso. Dentro vem pluma-os-1.0-amd64.iso.
+    Baixa logo: o GitHub apaga esse arquivo em 3 dias.
+
+Se der vermelho/erro:
+- Baixa o artifact build-log, ou me manda print da tela do erro.
+- Não apaga nada e não roda de novo sem me mostrar, que eu te digo o que corrigir.
+
+Depois de baixar a ISO:
+- Testa primeiro numa máquina virtual (VirtualBox), não instala direto no notebook.
+- Só depois, com um adulto junto e backup dos teus arquivos, pensa em pen drive/instalação.
+- Essa ISO é Linux (Debian + XFCE), 64 bits. Não roda APK igual PrimeOS.
+
+Eu não consegui testar o build completo aqui: minha máquina é um ambiente
+fechado e bloqueou a montagem do sistema base. Então a primeira geração
+no GitHub ainda é um teste de verdade.
