@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Pluma OS - papel de parede
+Exec=/usr/local/bin/pluma-set-wallpaper
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
