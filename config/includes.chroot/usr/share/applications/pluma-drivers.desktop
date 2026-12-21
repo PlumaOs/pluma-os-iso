@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers do Pluma OS
+Comment=Procura drivers que estão faltando
+Exec=xfce4-terminal -e /usr/local/bin/pluma-drivers
+Icon=computer
+Categories=System;
+Terminal=false
