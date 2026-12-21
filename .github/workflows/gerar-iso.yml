@@ -52,7 +52,9 @@ jobs:
         with:
           name: pluma-os-iso
           path: |
-            pluma-os-1.0-amd64.iso
-            pluma-os-1.0-amd64.iso.sha256
+            pluma-os-2.1-amd64.iso
+            pluma-os-2.1-amd64.iso.sha256
+
+            
           retention-days: 3
           compression-level: 0
