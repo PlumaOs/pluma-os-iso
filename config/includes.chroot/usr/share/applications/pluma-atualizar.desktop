@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Atualizar o Pluma OS
+Comment=Procura e instala atualizações
+Exec=xfce4-terminal -e /usr/local/bin/pluma-atualizar
+Icon=system-software-update
+Categories=System;
+Terminal=false
