@@ -2,9 +2,9 @@
 set -e
 
 # Identidade do sistema
-sed -i --follow-symlinks 's/^NAME=.*/NAME="Pluma OS"/; s/^PRETTY_NAME=.*/PRETTY_NAME="Pluma OS 1.0 (base Debian 13)"/' /etc/os-release || true
-printf 'Pluma OS 1.0 \\n \\l\n\n' > /etc/issue || true
-echo 'Pluma OS 1.0' > /etc/issue.net || true
+sed -i --follow-symlinks 's/^NAME=.*/NAME="Pluma OS"/; s/^PRETTY_NAME=.*/PRETTY_NAME="Pluma OS 2.1 (base Debian 13)"/' /etc/os-release || true
+printf 'Pluma OS 2.1 \\n \\l\n\n' > /etc/issue || true
+echo 'Pluma OS 2.1' > /etc/issue.net || true
 
 # zram: dobra a memória útil em PCs com pouca RAM
 systemctl enable zramswap.service || true
@@ -14,12 +14,15 @@ sed -i 's/^# *pt_BR.UTF-8 UTF-8/pt_BR.UTF-8 UTF-8/' /etc/locale.gen || true
 locale-gen || true
 
 # Papel de parede padrão
-ln -sf /usr/share/backgrounds/pluma/pluma-01-aurora.png /usr/share/backgrounds/pluma/padrao.png
+ln -sf /usr/share/backgrounds/pluma/pluma-00-oficial.png /usr/share/backgrounds/pluma/padrao.png
 
 # Nome "Pluma OS" no instalador (Calamares)
 for f in $(find /usr/share/calamares /etc/calamares -name branding.desc 2>/dev/null); do
   sed -i 's/Debian GNU\/Linux/Pluma OS/g; s/Debian/Pluma OS/g' "$f" || true
 done
+
+systemctl enable bluetooth.service || true
+systemctl enable systemd-timesyncd.service || true
 
 # Permissões
 chmod +x /usr/local/bin/pluma-* 2>/dev/null || true
