@@ -1,20 +1,59 @@
 #!/bin/bash
-# Atualizador do Pluma OS: procura atualizações e instala com confirmação.
+# Atualizador do Pluma OS: atualizações do Pluma (GitHub) + Debian.
 set -u
 if [ "$(id -u)" -ne 0 ]; then exec sudo "$0" "$@"; fi
 export DEBIAN_FRONTEND=noninteractive
+BASE="https://raw.githubusercontent.com/PlumaOs/pluma-os-iso/main/atualizacoes"
+ATUAL=$(cat /usr/share/pluma/versao 2>/dev/null || echo "2.1")
 echo "=== Pluma OS - Atualização ==="
-echo "Procurando atualizações..."
-apt-get update || { echo "Sem internet ou erro ao procurar. Tente de novo."; read -rp "Enter para fechar." _; exit 1; }
+echo "Sua versão: $ATUAL"
+echo "Procurando atualização do Pluma OS..."
+TMP=$(mktemp -d)
+if curl -fsSL "$BASE/versao.json" -o "$TMP/versao.json" 2>/dev/null; then
+  NOVA=$(python3 -c "import json;print(json.load(open('$TMP/versao.json'))['versao'])" 2>/dev/null || echo "$ATUAL")
+  NOTAS=$(python3 -c "import json;print(json.load(open('$TMP/versao.json')).get('notas',''))" 2>/dev/null || true)
+  if [ "$NOVA" != "$ATUAL" ]; then
+    echo "Nova versão do Pluma OS: $NOVA"
+    echo "$NOTAS"
+    if command -v zenity >/dev/null; then
+      zenity --question --title="Pluma OS $NOVA" --text="Nova versão $NOVA disponível!\n\n$NOTAS\n\nInstalar agora?" || exit 0
+    else
+      read -rp "Instalar a $NOVA agora? [s/N] " r; [ "$r" = "s" ] || [ "$r" = "S" ] || exit 0
+    fi
+    python3 - "$TMP/versao.json" "$BASE" <<'PY'
+import json, sys, urllib.request, os, shutil, stat
+dados=json.load(open(sys.argv[1])); base=sys.argv[2]
+for a in dados.get("arquivos",[]):
+    origem, destino = a["origem"], a["destino"]
+    url = base + "/" + origem
+    print("Baixando", origem, "->", destino)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    urllib.request.urlretrieve(url, destino + ".novo")
+    shutil.move(destino + ".novo", destino)
+    if destino.startswith("/usr/local/bin/"):
+        os.chmod(destino, 0o755)
+print("Arquivos da nova versão instalados.")
+PY
+    mkdir -p /usr/share/pluma
+    echo "$NOVA" > /usr/share/pluma/versao
+    echo "Pluma OS atualizado para $NOVA. 🪶"
+  else
+    echo "Seu Pluma OS já está na versão mais nova ($ATUAL). 🪶"
+  fi
+else
+  echo "Não consegui falar com o servidor do Pluma (sem internet?)."
+fi
+echo
+echo "Procurando atualizações do sistema (Debian)..."
+apt-get update || { echo "Erro ao procurar. Tente de novo."; read -rp "Enter para fechar." _; exit 1; }
 UP=$(apt-get -s upgrade 2>/dev/null | grep -c '^Inst ' || true)
 if [ "${UP:-0}" -eq 0 ]; then
-  echo "Seu Pluma OS já está atualizado. 🪶"
-  command -v zenity >/dev/null && zenity --info --title="Pluma OS" --text="Seu Pluma OS já está atualizado. 🪶" 2>/dev/null || true
+  echo "Sistema já atualizado. 🪶"
   read -rp "Enter para fechar." _; exit 0
 fi
-echo "Tem $UP atualização(ões) disponível(is)."
+echo "Tem $UP atualização(ões) do sistema."
 if command -v zenity >/dev/null; then
-  zenity --question --title="Pluma OS" --text="Tem $UP atualização(ões). Instalar agora?" || exit 0
+  zenity --question --title="Pluma OS" --text="Tem $UP atualização(ões) do sistema. Instalar agora?" || exit 0
 else
   read -rp "Instalar agora? [s/N] " r; [ "$r" = "s" ] || [ "$r" = "S" ] || exit 0
 fi
