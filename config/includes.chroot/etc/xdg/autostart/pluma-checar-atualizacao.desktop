@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Pluma OS - checar atualização
+Exec=/usr/local/bin/pluma-checar-atualizacao
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
