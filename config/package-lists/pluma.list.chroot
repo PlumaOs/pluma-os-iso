@@ -95,3 +95,22 @@ amd64-microcode
 mesa-vulkan-drivers
 mesa-utils
 mesa-va-drivers
+alsa-utils
+zenity
+firmware-linux-free
+
+# ===== Pluma OS 2.1: Bluetooth, som, atualizador, temas =====
+bluez
+blueman
+libnotify-bin
+plank
+numix-icon-theme
+breeze-icon-theme
+gnome-icon-theme
+adwaita-icon-theme
+elementary-icon-theme
+moka-icon-theme
+faba-icon-theme
+ntpsec
+systemd-timesyncd
+firmware-linux-nonfree
