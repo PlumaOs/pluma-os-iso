@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Aparência do Pluma OS
+Comment=Ícones e barra: Windows, Apple, Chromebook, Celular
+Exec=/usr/local/bin/pluma-aparencia
+Icon=preferences-desktop-theme
+Categories=Settings;
+Terminal=false
