@@ -1,6 +1,13 @@
 #!/bin/sh
-# Avisa se tiver atualização (roda no login, sem instalar nada sozinho).
+# Avisa se tiver atualização do Pluma ou do sistema (roda no login).
 sleep 30
+BASE="https://raw.githubusercontent.com/PlumaOs/pluma-os-iso/main/atualizacoes"
+ATUAL=$(cat /usr/share/pluma/versao 2>/dev/null || echo "2.1")
+NOVA=$(curl -fsSL "$BASE/versao.json" 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['versao'])" 2>/dev/null || echo "$ATUAL")
+if [ "$NOVA" != "$ATUAL" ]; then
+  notify-send "Pluma OS $NOVA" "Nova versão disponível! Abra 'Atualizar o Pluma OS' no menu." 2>/dev/null || true
+  exit 0
+fi
 apt-get update -qq >/dev/null 2>&1 || exit 0
 UP=$(apt-get -s upgrade 2>/dev/null | grep -c '^Inst ' || true)
 if [ "${UP:-0}" -gt 0 ]; then
