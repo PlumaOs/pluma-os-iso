@@ -1,0 +1,8 @@
+#!/bin/sh
+# Avisa se tiver atualização (roda no login, sem instalar nada sozinho).
+sleep 30
+apt-get update -qq >/dev/null 2>&1 || exit 0
+UP=$(apt-get -s upgrade 2>/dev/null | grep -c '^Inst ' || true)
+if [ "${UP:-0}" -gt 0 ]; then
+  notify-send "Pluma OS" "Tem $UP atualização(ões). Abra 'Atualizar o Pluma OS' no menu." 2>/dev/null || true
+fi
