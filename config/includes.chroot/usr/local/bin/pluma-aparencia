@@ -1,0 +1,46 @@
+#!/bin/bash
+# Pluma OS - Aparência: ícones e barra de tarefas (Windows, Apple, Chromebook, Celular)
+set -u
+escolha=$(zenity --list --title="Pluma OS - Aparência" --text="Escolha o estilo da barra e dos ícones:" --column="Estilo" \
+  "Pluma (padrão)" "Windows" "Apple (macOS)" "Chromebook" "Celular (Android)" \
+  "Só trocar ícones: Papirus" "Só trocar ícones: Numix" "Só trocar ícones: Breeze" \
+  "Só trocar ícones: Adwaita" "Só trocar ícones: Elementary" 2>/dev/null) || exit 0
+
+icones() { xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "$1" 2>/dev/null || true; }
+tema() { xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "$1" 2>/dev/null || true; }
+barra_baixo() {
+  # painel XFCE embaixo, estilo Windows/Chromebook/celular
+  pkill plank 2>/dev/null || true
+  xfconf-query -c xfce4-panel -p /panels/panel-1/position -n -t string -s "p=8;x=0;y=0" 2>/dev/null || true
+  xfce4-panel -r 2>/dev/null || true
+}
+dock() {
+  # dock embaixo no centro, estilo Apple/Chromebook
+  xfconf-query -c xfce4-panel -p /panels/panel-1/position -n -t string -s "p=6;x=0;y=0" 2>/dev/null || true
+  xfce4-panel -r 2>/dev/null || true
+  pkill plank 2>/dev/null || true
+  nohup plank >/dev/null 2>&1 &
+  mkdir -p "$HOME/.config/autostart"
+  cat > "$HOME/.config/autostart/plank.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Plank Dock
+Exec=plank
+X-GNOME-Autostart-enabled=true
+EOF
+}
+sem_dock() { pkill plank 2>/dev/null || true; rm -f "$HOME/.config/autostart/plank.desktop"; }
+
+case "$escolha" in
+  "Pluma (padrão)") sem_dock; icones Papirus; tema Arc-Dark; barra_baixo ;;
+  "Windows") sem_dock; icones Papirus; tema Arc; barra_baixo ;;
+  "Apple (macOS)") icones Elementary; tema Arc; dock ;;
+  "Chromebook") icones Papirus; tema Arc; dock ;;
+  "Celular (Android)") sem_dock; icones Numix; tema Arc-Dark; barra_baixo ;;
+  "Só trocar ícones: Papirus") icones Papirus ;;
+  "Só trocar ícones: Numix") icones Numix ;;
+  "Só trocar ícones: Breeze") icones breeze ;;
+  "Só trocar ícones: Adwaita") icones Adwaita ;;
+  "Só trocar ícones: Elementary") icones elementary ;;
+esac
+zenity --info --title="Pluma OS" --text="Estilo aplicado: $escolha 🪶" 2>/dev/null || true
