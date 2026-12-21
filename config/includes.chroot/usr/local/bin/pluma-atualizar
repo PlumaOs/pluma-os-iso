@@ -1,0 +1,25 @@
+#!/bin/bash
+# Atualizador do Pluma OS: procura atualizações e instala com confirmação.
+set -u
+if [ "$(id -u)" -ne 0 ]; then exec sudo "$0" "$@"; fi
+export DEBIAN_FRONTEND=noninteractive
+echo "=== Pluma OS - Atualização ==="
+echo "Procurando atualizações..."
+apt-get update || { echo "Sem internet ou erro ao procurar. Tente de novo."; read -rp "Enter para fechar." _; exit 1; }
+UP=$(apt-get -s upgrade 2>/dev/null | grep -c '^Inst ' || true)
+if [ "${UP:-0}" -eq 0 ]; then
+  echo "Seu Pluma OS já está atualizado. 🪶"
+  command -v zenity >/dev/null && zenity --info --title="Pluma OS" --text="Seu Pluma OS já está atualizado. 🪶" 2>/dev/null || true
+  read -rp "Enter para fechar." _; exit 0
+fi
+echo "Tem $UP atualização(ões) disponível(is)."
+if command -v zenity >/dev/null; then
+  zenity --question --title="Pluma OS" --text="Tem $UP atualização(ões). Instalar agora?" || exit 0
+else
+  read -rp "Instalar agora? [s/N] " r; [ "$r" = "s" ] || [ "$r" = "S" ] || exit 0
+fi
+apt-get -y full-upgrade
+apt-get -y autoremove --purge || true
+echo "Pronto! Pluma OS atualizado. 🪶"
+if [ -f /var/run/reboot-required ]; then echo "Reinicie o computador para terminar."; fi
+read -rp "Enter para fechar." _
