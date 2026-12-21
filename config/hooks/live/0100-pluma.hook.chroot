@@ -14,7 +14,8 @@ sed -i 's/^# *pt_BR.UTF-8 UTF-8/pt_BR.UTF-8 UTF-8/' /etc/locale.gen || true
 locale-gen || true
 
 # Papel de parede padrão
-ln -sf /usr/share/backgrounds/pluma/pluma-00-oficial.png /usr/share/backgrounds/pluma/padrao.png
+base64 -d /usr/share/pluma/pluma-00-oficial.jpg.b64 > /usr/share/backgrounds/pluma/pluma-00-oficial.jpg 2>/dev/null || true
+ln -sf /usr/share/backgrounds/pluma/pluma-00-oficial.jpg /usr/share/backgrounds/pluma/padrao.png
 
 # Nome "Pluma OS" no instalador (Calamares)
 for f in $(find /usr/share/calamares /etc/calamares -name branding.desc 2>/dev/null); do
