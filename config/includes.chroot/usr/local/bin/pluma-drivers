@@ -1,0 +1,29 @@
+#!/bin/bash
+# Procura drivers/firmwares que podem estar faltando e oferece instalar.
+set -u
+if [ "$(id -u)" -ne 0 ]; then exec sudo "$0" "$@"; fi
+export DEBIAN_FRONTEND=noninteractive
+cat > /etc/apt/sources.list.d/pluma-nonfree.sources <<EOF
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+echo "=== Pluma OS - Drivers ==="
+echo "Seu hardware:"
+lspci 2>/dev/null | grep -iE 'vga|3d|network|ethernet|audio' || true
+lsusb 2>/dev/null | head -20 || true
+echo
+echo "Procurando drivers/firmwares..."
+apt-get update || { echo "Sem internet."; read -rp "Enter para fechar." _; exit 1; }
+PKGS="firmware-linux firmware-linux-nonfree firmware-misc-nonfree firmware-realtek firmware-atheros firmware-iwlwifi firmware-brcm80211 intel-microcode amd64-microcode"
+echo "Vou instalar os pacotes de driver/firmware mais comuns (Wi-Fi, vídeo, som, rede)."
+if command -v zenity >/dev/null; then
+  zenity --question --title="Pluma OS - Drivers" --text="Instalar os drivers/firmwares encontrados?" || exit 0
+else
+  read -rp "Instalar? [s/N] " r; [ "$r" = "s" ] || [ "$r" = "S" ] || exit 0
+fi
+for p in $PKGS; do apt-get install -y "$p" || echo "Pacote $p não encontrado, pulando."; done
+echo "Pronto! Reinicie o computador para os drivers novos entrarem."
+read -rp "Enter para fechar." _
