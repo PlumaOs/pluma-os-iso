@@ -32,7 +32,7 @@ echo ">> 4/4 Gerando a ISO (30 a 90 minutos; precisa de internet e ~15 GB livres
 lb build 2>&1 | tee build.log
 
 ISO="$(ls -1 *.iso | head -n1)"
-mv "$ISO" pluma-os-1.0-amd64.iso
-sha256sum pluma-os-1.0-amd64.iso > pluma-os-1.0-amd64.iso.sha256
+mv "$ISO" pluma-os-2.1-amd64.iso
+sha256sum pluma-os-2.1-amd64.iso > pluma-os-2.1-amd64.iso.sha256
 echo
-echo "Pronto! Arquivo gerado: $(pwd)/pluma-os-1.0-amd64.iso"
+echo "Pronto! Arquivo gerado: $(pwd)/pluma-os-2.1-amd64.iso"
